@@ -285,7 +285,7 @@ button.inst{min-width:190px}
 #home .bottom .btn{margin:0}
 .titlebox{padding:8px 30px 10px}
 .titlebox h1{font-size:44px}
-</style>
+.ten{position:relative;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center}.ten .medal{width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#e0a100 100%);box-shadow:0 0 0 10px rgba(255,255,255,.35),0 0 0 22px rgba(255,214,74,.35),0 18px 40px rgba(40,10,90,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5a2a00;animation:tenpop 2.6s ease-in-out infinite}.ten .num{font-size:150px;font-weight:1000;line-height:.9;text-shadow:0 4px 0 #fff6c8}.ten .yrs{font-size:30px;font-weight:1000;letter-spacing:8px;margin-top:2px}.ten .rib{margin-top:-14px;background:#d62f55;color:#fff;border-radius:16px;padding:6px 26px;font-size:30px;font-weight:1000;display:flex;gap:14px;box-shadow:0 6px 0 #9c1d3c;position:relative;z-index:1}.ten .sp{position:absolute;font-style:normal;color:#fff3a8;font-size:46px;animation:tw 1.8s ease-in-out infinite}.ten .s1{left:150px;top:30px}.ten .s2{right:150px;top:60px;animation-delay:.5s}.ten .s3{left:180px;bottom:60px;animation-delay:1s;font-size:34px}.ten .s4{right:175px;bottom:40px;animation-delay:1.3s;font-size:38px}@keyframes tenpop{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}@media (prefers-reduced-motion:reduce){.ten .medal,.ten .sp{animation:none}}</style>
 </head>
 <body>
 <div id="stage">
@@ -444,7 +444,7 @@ const WORDS=[
 [`A neighbour helps you squat!`,`邻居帮你蹲过去！`],
 [`Oops! A neighbour will help.`,`哎呀！邻居会帮你。`],
 
-[`Our 2026`,`我们的2026年`],
+[`Our 2026`,`我们的2026年`], [`April`,`4月`], [`May`,`5月`], [`Tampines Community Resilience Day`,`Tampines Community Resilience Day`], [`Tampines AI Exhibition`,`Tampines AI Exhibition`], [`National Day Observance Ceremony`,`National Day Observance Ceremony`],
 [`30–31 May`,`5月30至31日`],
 [`Road safety show at Our Tampines Hub`,`淡滨尼天地道路安全展`],
 [`8 August`,`8月8日`],
@@ -458,7 +458,7 @@ const WORDS=[
 [`2017`,`2017年`],
 [`Officially opened`,`正式启用`],
 [`Fun fact!`,`趣味小知识！`],
-[`In 2027, Our Tampines Hub turns 10!`,`2027年，淡滨尼天地迎来10周年！`],
+[`YEARS`,`周年`], [`In 2027, Our Tampines Hub turns 10!`,`2027年，淡滨尼天地迎来10周年！`],
 
 [`START VOLUNTEERING WITH PA NOW!`,`马上加入人协当义工！`],
 [`Thank you for making Tampines stronger!`,`感谢你让淡滨尼更强大！`],
@@ -1233,9 +1233,9 @@ function recap(done){
   const li=(ic,when,what)=>`<div style="display:flex;gap:18px;align-items:center;text-align:left;background:rgba(255,255,255,.18);border-radius:24px;padding:10px 22px;margin:10px 0"><div style="font-size:44px">${ic}</div><div style="font-size:26px;line-height:1.22"><b>${t(when)}</b><br>${t(what)}</div></div>`;
   const col=(ic,head,what)=>`<div><span>${ic}</span><b>${t(head)}</b>${t(what)}</div>`;
   const cards=[
-   [t('Our 2026')+' 🎉','linear-gradient(160deg,#ff7a63,#d62f55)',li('🚸','30–31 May','Road safety show at Our Tampines Hub')+li('🇸🇬','8 August','National Day fun across Tampines')+li('🍲','August','Warm Meals @ North East began')],
+   [t('Our 2026')+' 🎉','linear-gradient(160deg,#ff7a63,#d62f55)',li('🛡️','April','Tampines Community Resilience Day')+li('🤖','May','Tampines AI Exhibition')+li('🇸🇬','August','National Day Observance Ceremony')],
    [t('Our Tampines Hub')+' 🏟️','linear-gradient(160deg,#0f9a80,#0b5f69)',`<div class="othphoto slotimg">🏢${slotImg('photo-oth.jpg')}<small>${t('Photo: © DP Architects')}</small></div><div class="tri">${col('💬','Built with you','Ideas from 15,000 Tampines residents')+col('🥇','A first','A community and lifestyle hub in one')+col('🎈','2017','Officially opened')}</div>`],
-   [t('Fun fact!')+' 🎂','linear-gradient(160deg,#8b6cff,#5a37d6)',`<div style="font-size:150px;font-weight:1000;line-height:1;margin:14px 0 4px">10</div><p style="font-size:36px"><b>${t('In 2027, Our Tampines Hub turns 10!')}</b></p>`]
+   [t('Fun fact!')+' 🎂','linear-gradient(160deg,#8b6cff,#5a37d6)',`<div class="ten"><i class="sp s1">✦</i><i class="sp s2">✧</i><i class="sp s3">✦</i><i class="sp s4">✧</i><div class="medal"><div class="num">10</div><div class="yrs">${t('YEARS')}</div></div><div class="rib"><span>2017</span><b>→</b><span>2027</span></div></div><p style="font-size:34px;margin:8px 0 0"><b>${t('In 2027, Our Tampines Hub turns 10!')}</b></p>`]
   ];
   const v=document.createElement('div');v.className='veil';v.id='recap';scene.appendChild(v);
   let i=0,last=0;
@@ -1270,7 +1270,7 @@ function grow(){
     <div class="card abs" style="left:492px;top:122px;width:516px;height:530px;padding:16px;z-index:26">
       <div id="qr" style="width:388px;height:388px;margin:0 auto">${QR}</div>
       <p style="font-size:30px;font-weight:1000;margin:10px 0 0">📱 ${t('Scan with your phone')}</p>
-      <p id="url" style="font-size:21px;margin:2px 0"><span class="mini slotimg">📱${slotImg('pa-app-logo.png')}</span>${t('PA Community App')}${LANG==='zh'?'；':'; '}go.gov.sg/comm-app</p></div>
+      <p id="url" style="font-size:21px;margin:2px 0"><span class="mini slotimg">📱${slotImg('pa-app-logo.png')}</span>${t('PA Community App')}${LANG==='zh'?'：':': '}go.gov.sg/comm-app</p></div>
     <div class="card abs" id="thanks" style="left:16px;top:420px;width:458px;height:232px;padding:14px 20px;z-index:26">
       <p style="font-size:28px;font-weight:900;line-height:1.2;margin:0">${t('Thank you for making Tampines stronger!')}</p>
       <p style="font-size:34px;font-weight:1000;color:#d62f55;margin:6px 0 10px">${t('Happy 2027!')} 🎆</p>
