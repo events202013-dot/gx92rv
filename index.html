@@ -444,7 +444,7 @@ const WORDS=[
 [`A neighbour helps you squat!`,`邻居帮你蹲过去！`],
 [`Oops! A neighbour will help.`,`哎呀！邻居会帮你。`],
 
-[`Recap of 2026`,`2026年回顾`], [`April`,`4月`], [`May`,`5月`], [`Tampines Community Resilience Day`,`淡滨尼社区应变日`], [`Tampines AI Exhibition`,`淡滨尼人工智能展`], [`National Day Observance Ceremony`,`国庆庆典仪式`],
+[`Recap of 2026`,`2026年回顾`], [`April`,`4月`], [`May`,`5月`], [`June`,`6月`], [`Tampines Community Resilience Day`,`淡滨尼社区应变日`], [`Tampines AI Exhibition`,`淡滨尼人工智能展`], [`National Day Observance Ceremony`,`国庆庆典仪式`],
 [`30–31 May`,`5月30至31日`],
 [`Road safety show at Our Tampines Hub`,`淡滨尼天地道路安全展`],
 [`8 August`,`8月8日`],
@@ -1233,7 +1233,7 @@ function recap(done){
   const li=(ic,when,what)=>`<div style="display:flex;gap:18px;align-items:center;text-align:left;background:rgba(255,255,255,.18);border-radius:24px;padding:10px 22px;margin:10px 0"><div style="font-size:44px">${ic}</div><div style="font-size:26px;line-height:1.22"><b>${t(when)}</b><br>${t(what)}</div></div>`;
   const col=(ic,head,what)=>`<div><span>${ic}</span><b>${t(head)}</b>${t(what)}</div>`;
   const cards=[
-   [t('Recap of 2026')+' 🎉','linear-gradient(160deg,#ff7a63,#d62f55)',li('🛡️','April','Tampines Community Resilience Day')+li('🤖','May','Tampines AI Exhibition')+li('🇸🇬','August','National Day Observance Ceremony')],
+   [t('Recap of 2026')+' 🎉','linear-gradient(160deg,#ff7a63,#d62f55)',li('🛡️','April','Tampines Community Resilience Day')+li('🤖','June','Tampines AI Exhibition')+li('🇸🇬','August','National Day Observance Ceremony')],
    [t('Our Tampines Hub')+' 🏟️','linear-gradient(160deg,#0f9a80,#0b5f69)',`<div class="othphoto slotimg">🏢${slotImg('photo-oth.jpg')}<small>${t('Photo: © DP Architects')}</small></div><div class="tri">${col('💬','Built with you','Ideas from 15,000 Tampines residents')+col('🥇','A first','A community and lifestyle hub in one')+col('🎈','2017','Officially opened')}</div>`],
    [t('Fun fact!')+' 🎂','linear-gradient(160deg,#8b6cff,#5a37d6)',`<div class="ten"><i class="sp s1">✦</i><i class="sp s2">✧</i><i class="sp s3">✦</i><i class="sp s4">✧</i><div class="medal"><div class="num">10</div><div class="yrs">${t('YEARS')}</div></div><div class="rib"><span>2017</span><b>→</b><span>2027</span></div></div><p style="font-size:34px;margin:8px 0 0"><b>${t('In 2027, Our Tampines Hub turns 10!')}</b></p>`]
   ];
