@@ -200,7 +200,9 @@ button.inst .tapme svg{width:100%;height:100%}
 @keyframes dhit{0%,36%{transform:translate(20px,24px)}54%,66%{transform:translate(0,-6px)}90%,100%{transform:translate(20px,24px)}}
 .lane .dbind{position:absolute;height:12px;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(16,37,63,.3);animation:dbind 2.2s linear infinite}
 @keyframes dbind{0%{top:26px;opacity:1}55%{top:130px;opacity:1}58%,100%{top:130px;opacity:0}}
-.lane .cap{position:absolute;left:0;right:0;bottom:6px;font-size:20px;font-weight:900}
+.lane .cap{position:absolute;left:0;right:0;bottom:14px;font-size:22px;font-weight:900;text-align:center}
+/* v7.4: room under the tapping hands for the captions */
+.howto .lane{height:372px}
 /* jump and squat */
 .moves{display:flex;gap:18px;justify-content:center;margin:6px 0 14px}
 .move{position:relative;width:340px;height:286px;border-radius:26px;background:linear-gradient(#dff3ff,#f6fbff);overflow:hidden}
@@ -265,6 +267,10 @@ button.inst .tapme svg{width:100%;height:100%}
 .toast{font-size:36px;font-weight:900;padding:14px 34px;max-width:960px;background:#ffd54a;color:#10253f;border:5px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 6px rgba(255,213,74,.5);animation:pop .5s}
 .toast b{color:#c0362c}
 button.inst{min-width:190px}
+/* v7.4: names on one line so every card lines up */
+button.inst b.n{white-space:nowrap;font-size:24px;margin:4px 0 6px}
+button.inst{padding-left:6px;padding-right:6px}
+button.inst>div:not(.pic){font-size:21px}
 
 /* v7.3: title in its own box above the pop-up; bigger goal line */
 .titlebox{padding:10px 30px 12px;border-radius:34px}
@@ -695,7 +701,7 @@ function intro(){
     <div style="width:190px;height:204px;margin:0 auto">${tree(3)}</div>
     <h1 style="font-size:52px">Tampines Tree Quest</h1><h1 style="font-size:46px;margin-top:6px" lang="zh-Hans">淡滨尼大树寻宝</h1>
     <div class="row" style="gap:48px;margin:30px 0 14px"><button class="btn big glow" data-l="en" style="width:300px">English</button><button class="btn big green glow" data-l="zh" style="width:300px" lang="zh-Hans">中文</button></div>
-   </div><div class="ver">v7.4</div>`,820);
+   </div><div class="ver">v7.5</div>`,820);
   v.id='langpick';
   v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;audio();tone(600,.1);home()});
 }
