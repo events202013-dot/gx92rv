@@ -398,10 +398,10 @@ const WORDS=[
 [`Firecrackers`,`燃放鞭炮`],[`Kites`,`放风筝`],[`Chewing gum`,`嚼口香糖`],
 [`It kept the festive spirit alive.`,`它让节日气氛得以延续。`],
 [`They go BANG!`,`它会“砰”地一声响！`],
-[`What do PA’s Neighbourhood Kakis help to share?`,`人协的Neighbourhood Kakis义工帮忙分享什么？`],
-[`Extra bread and vegetables`,`多余的面包和蔬菜`],[`Concert tickets`,`演唱会门票`],[`Cars`,`汽车`],
-[`Less waste, more care!`,`减少浪费，多点关怀！`],
-[`You can eat them.`,`它们可以吃。`],
+[`What type of activities can be done for Neighbourhood Kakis?`,`Neighbourhood Kakis可以参与哪一类活动？`],
+[`Helping out with senior-centric activities`,`协助以乐龄人士为中心的活动`],[`Helping out with car-centric activities`,`协助以汽车为中心的活动`],[`Helping out with shopping-centric activities`,`协助以购物为中心的活动`],
+[`Kakis visit seniors to check on them and keep them company.`,`Kakis会探访乐龄人士，关心他们的近况，并陪伴他们。`],
+[`Think of grandparents.`,`想想爷爷奶奶。`],
 
 [`Uncle Tan`,`陈叔叔`],[`Mdm Siti`,`Siti女士`],[`Mr Kumar`,`Kumar先生`],
 [`{0} asks:`,`{0}问：`],
@@ -522,7 +522,7 @@ const slotImg=name=>`<img alt="" src="${EMBEDDED[name]||name}" onload="this.pare
 const GASING=`<svg viewBox="0 0 100 100"><path d="M50 2v16" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><path d="M14 34Q50 8 86 34Q82 66 50 96Q18 66 14 34Z" fill="#b96f35"/><path d="M15 38Q50 58 85 38M24 60Q50 76 76 60" stroke="#ffd54a" stroke-width="7" fill="none"/></svg>`;
 const PANTHER=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0 100C4 76 20 64 36 68C28 80 16 92 0 100Z" fill="#2e9d57"/><path d="M100 100C96 76 80 64 64 68C72 80 84 92 100 100Z" fill="#2e9d57"/><path d="M2 62C0 46 10 36 24 36C24 48 16 58 2 62Z" fill="#46bb6c"/><path d="M98 62C100 46 90 36 76 36C76 48 84 58 98 62Z" fill="#46bb6c"/><path d="M22 44L20 12L46 26Z" fill="#222633"/><path d="M78 44L80 12L54 26Z" fill="#222633"/><path d="M25 36L24 20L38 28Z" fill="#7a5568"/><path d="M75 36L76 20L62 28Z" fill="#7a5568"/><ellipse cx="50" cy="58" rx="31" ry="29" fill="#222633"/><ellipse cx="50" cy="72" rx="24" ry="20" fill="#222633"/><ellipse cx="37" cy="51" rx="7.5" ry="5.6" fill="#e3f35a"/><ellipse cx="63" cy="51" rx="7.5" ry="5.6" fill="#e3f35a"/><ellipse cx="37" cy="51" rx="2.1" ry="5" fill="#0d0f16"/><ellipse cx="63" cy="51" rx="2.1" ry="5" fill="#0d0f16"/><circle cx="35.2" cy="48.8" r="1.5" fill="#fff"/><circle cx="61.2" cy="48.8" r="1.5" fill="#fff"/><path d="M30 44Q37 40 44 44M56 44Q63 40 70 44" stroke="#0d0f16" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="68" rx="12" ry="8.5" fill="#3b4156"/><path d="M44.5 62h11l-5.5 6.5z" fill="#e8909f"/><path d="M50 68.5v4M50 72.5Q45 77 40.5 74M50 72.5Q55 77 59.5 74" stroke="#e9ebf2" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M38 68L18 63M38 71L17 72M38 74L20 81M62 68L82 63M62 71L83 72M62 74L80 81" stroke="#dfe3ee" stroke-width="1.2" stroke-linecap="round"/></svg>`;
 const ART={tree:'🌳',village:'🏡🌴🐓',panther:PANTHER,horse:'🐎🛤️',gasing:GASING,playground:'🍉🎠',
-  cc:'🏠🤝🏠',tokens:'💵😊',kakisage:'🧓🤝🧓',divisions:'🗺️🏘️',population:'👨‍👩‍👧‍👦📊',volunteer:'🙋🤝',chingay:'🎉🥁🎊',firecracker:'🧨🚫',kakis:'🍞🥬🤝',};
+  cc:'🏠🤝🏠',tokens:'💵😊',kakisage:'🧓🤝🧓',divisions:'🗺️🏘️',population:'👨‍👩‍👧‍👦📊',volunteer:'🙋🤝',chingay:'🎉🥁🎊',firecracker:'🧨🚫',kakis:'🧓☕🤝',};
 const picture=k=>`<div class="photo slotimg" data-photo="${k}"><div class="art">${ART[k]}</div>${slotImg('photo-'+k+'.jpg')}${k==='panther'?`<small class="cap">${t('Buntor, a drawing')}</small>`:''}</div>`;
 
 /* ---------- scaling and sound ---------- */
@@ -942,7 +942,7 @@ const FIGHTS=[
    {pic:'tokens',q:'How much do Neighbourhood Kakis get as a token of appreciation after finishing a task?',a:['$2','$200','$2,000'],fact:'It is a small thank-you: $2 for each task.',hint:'It is a very small amount.'},
    {pic:'chingay',q:'Which big street parade did PA first organise in 1973?',a:['Chingay Parade','Grand Prix','Car parade'],fact:'The first Chingay Parade was on 4 February 1973.',hint:'It has colourful floats.'},
    {pic:'firecracker',q:'The first Chingay Parade made up for a ban on what?',a:['Firecrackers','Kites','Chewing gum'],fact:'It kept the festive spirit alive.',hint:'They go BANG!'},
-   {pic:'kakis',q:'What do PA’s Neighbourhood Kakis help to share?',a:['Extra bread and vegetables','Concert tickets','Cars'],fact:'Less waste, more care!',hint:'You can eat them.'},
+   {pic:'kakis',q:'What type of activities can be done for Neighbourhood Kakis?',a:['Helping out with senior-centric activities','Helping out with car-centric activities','Helping out with shopping-centric activities'],fact:'Kakis visit seniors to check on them and keep them company.',hint:'Think of grandparents.'},
    {pic:'kakisage',q:'From what age can you join PA’s Neighbourhood Kakis?',a:['50 and above','5 and above','500 and above'],fact:'Neighbourhood Kakis is for residents aged 50 and above.'} ]
 ];
 const bags=[[],[]];
